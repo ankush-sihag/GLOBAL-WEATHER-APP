@@ -1,19 +1,15 @@
 const express = require('express');
 const router = express.Router();
+const {
+    getWeather,
+    searchCities,
+    getMapTile,
+    getRadarMeta
+} = require('../controllers/weather_controllers');
 
-
-const cities = ["London", "New York", "Mumbai", "Tokyo", "Paris", "Berlin", "Sydney", "Delhi", "Dubai"];
-
-router.get('/search-city', (req, res) => {
-    const query = req.query.q.toLowerCase();
-    if (!query) return res.json([]);
-    
-   
-    const filteredCities = cities.filter(city => 
-        city.toLowerCase().startsWith(query)
-    ).slice(0, 5); 
-    
-    res.json(filteredCities);
-});
+router.get('/', getWeather);
+router.get('/search-city', searchCities);
+router.get('/radar-meta', getRadarMeta);
+router.get('/tile/:layer/:z/:x/:y.png', getMapTile);
 
 module.exports = router;

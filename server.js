@@ -1,18 +1,20 @@
+require('dotenv').config();
+const path = require('path');
 const express = require('express');
-const app = express();
 const weatherRoutes = require('./routes/weather_steps');
 
-app.use(express.json());
-app.use(express.static('public'));
+const app = express();
 
-app.get("/", (req, res) => {
-    res.sendFile(__dirname + "/public/index.html")
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.use('/api/weather', weatherRoutes);
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`Weather App is live on http://localhost:${PORT}`)
-
-}); 
+    console.log(`Weather App is live on http://localhost:${PORT}`);
+});
