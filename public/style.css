@@ -43,6 +43,38 @@ body {
     font-weight: bold;
 }
 
+.search-container {
+    position: relative; /* So the list stays attached to the input */
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px); /* Keeps your Glassmorphism theme */
+    border-radius: 0 0 10px 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none; /* Hidden by default */
+}
+
+.suggestions-list li {
+    padding: 10px;
+    cursor: pointer;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+.suggestions-list li:hover {
+    background: #f0f0f0;
+}
+
 .weather-card {
     margin-top: 2rem;
     display: none; /* Hidden until search */
